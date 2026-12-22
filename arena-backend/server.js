@@ -22,7 +22,7 @@ app.use(
       "https://arena.hackclub.com",
       "https://arena.irtaza.xyz",
       "http://localhost:3000",
-    ],
+    ].filter(Boolean),
     credentials: true,
   })
 );
@@ -39,8 +39,8 @@ app.use(
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      secure: true, // Set to true in production with HTTPS
-      sameSite: "none",
+      secure: process.env.NODE_ENV === "production",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     },
   })
 );

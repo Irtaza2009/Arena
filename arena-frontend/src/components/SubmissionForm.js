@@ -1,5 +1,7 @@
+/* eslint-disable no-unused-vars */
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import API_BASE_URL from "../api";
 
 // Helper function to check if the string is a valid URL
 const isValidUrl = (url) => {
@@ -25,19 +27,19 @@ function secondsToHuman(secs) {
 export default function SubmissionForm({ user }) {
   const [siteUrl, setSiteUrl] = useState("");
   const [imageUrl, setImageUrl] = useState("");
-  const [sourceUrl, setSourceUrl] = useState("");
+  // const [sourceUrl, setSourceUrl] = useState("");
   const [projectName, setProjectName] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [imagePreview, setImagePreview] = useState("");
-  const [projects, setProjects] = useState([]);
+  //const [projects, setProjects] = useState([]);
   const [selectedProjects, setSelectedProjects] = useState([]);
   const [description, setDescription] = useState("");
   const DESCRIPTION_LIMIT = 100;
 
   useEffect(() => {
     if (!user?.slackId) return;
-    const fetchProjects = async () => {
+    /* const fetchProjects = async () => {
       try {
         const res = await axios.get(
           `https://hackatime.hackclub.com/api/v1/users/${user.slackId}/stats?start_date=2025-7-1&features=projects`
@@ -47,8 +49,8 @@ export default function SubmissionForm({ user }) {
         setProjects([]);
       }
     };
-    fetchProjects();
-  }, [user?.slackId]);
+    fetchProjects(); */
+  }, [user?.slackId]); 
 
   const sanitizeUrl = (url) => {
     // If the URL does not start with 'http://' or 'https://', add 'https://'
@@ -58,19 +60,20 @@ export default function SubmissionForm({ user }) {
     return url;
   };
 
-  const handleProjectChange = (e) => {
+  /* const handleProjectChange = (e) => {
     const options = Array.from(e.target.selectedOptions).map((o) => ({
       name: o.value,
       text: o.getAttribute("data-time"),
     }));
     setSelectedProjects(options);
   };
+  */
 
   const submit = async () => {
     if (
       !siteUrl ||
       !imageUrl ||
-      !sourceUrl ||
+      // !sourceUrl ||
       !description.trim() ||
       !projectName.trim()
     ) {
@@ -96,10 +99,11 @@ export default function SubmissionForm({ user }) {
       return;
     }
 
-    if (!isValidUrl(sourceUrl)) {
+   /* if (!isValidUrl(sourceUrl)) {
       setMessage("Invalid source code URL. Please provide a valid URL.");
       return;
     }
+      */
 
     setLoading(true);
     setMessage("");
@@ -107,21 +111,21 @@ export default function SubmissionForm({ user }) {
       const sanitizedSiteUrl = sanitizeUrl(siteUrl);
 
       await axios.post(
-        "https://backend.arena.hackclub.com/api/submit",
+        `${API_BASE_URL}/api/submit`,
         {
           siteUrl: sanitizedSiteUrl,
           imageUrl,
-          sourceUrl,
+          //sourceUrl,
           projectName,
           description,
-          hackatime: {
+         /*hackatime: {
             totalTime: selectedTotalTime,
             projects: selectedProjects.map((p) => ({
               name: p.name,
               text: p.text,
               total_seconds: p.total_seconds,
             })),
-          },
+          }*/
         },
         { withCredentials: true }
       );
@@ -152,22 +156,22 @@ export default function SubmissionForm({ user }) {
     (sum, p) => sum + (p.total_seconds || 0),
     0
   );
-  const selectedTotalTime = secondsToHuman(selectedTotalSeconds);
+  //const selectedTotalTime = secondsToHuman(selectedTotalSeconds);
 
   return (
-    <div style={{ padding: "2rem", maxWidth: "500px", margin: "0 auto" }}>
-      <h2>Submit Your Project</h2>
+    <div style={{ padding: "1rem", maxWidth: "500px", margin: "0 auto" }}>
+      <h2>Submit Your Art Piece</h2>
 
-      <div style={{ marginBottom: "1rem" }}>
+      <div style={{ marginBottom: "0.8rem" }}>
         <label
           htmlFor="siteUrl"
           style={{ display: "block", fontWeight: "bold" }}
         >
-          Demo URL
+          Image URL
         </label>
         <input
           id="siteUrl"
-          placeholder="(starting with https:// or http://)"
+          placeholder="(use a cdn! URL should start with https:// or http://)"
           value={siteUrl}
           onChange={(e) => setSiteUrl(e.target.value)}
           style={{
@@ -180,7 +184,7 @@ export default function SubmissionForm({ user }) {
         />
       </div>
 
-      <div style={{ marginBottom: "1rem" }}>
+     {/* <div style={{ marginBottom: "1rem" }}>
         <label
           htmlFor="sourceUrl"
           style={{ display: "block", fontWeight: "bold" }}
@@ -201,17 +205,18 @@ export default function SubmissionForm({ user }) {
           }}
         />
       </div>
+      */}
 
-      <div style={{ marginBottom: "1rem" }}>
+      <div style={{ marginBottom: "0.8rem" }}>
         <label
           htmlFor="imageUrl"
           style={{ display: "block", fontWeight: "bold" }}
         >
-          Image URL
+          Image URL (again!)
         </label>
         <input
           id="imageUrl"
-          placeholder="(you can use #cdn)"
+          placeholder="(you can use #cdn, or any other cdn)"
           value={imageUrl}
           onChange={handleImageChange}
           style={{
@@ -225,11 +230,11 @@ export default function SubmissionForm({ user }) {
       </div>
 
       {imagePreview && (
-        <div style={{ marginBottom: "1rem" }}>
+        <div style={{ marginBottom: "0.8rem" }}>
           <h4>Image Preview</h4>
           <img
             src={imagePreview}
-            alt="Image Preview"
+            alt="Preview"
             style={{
               width: "100%",
               height: "180px",
@@ -240,12 +245,12 @@ export default function SubmissionForm({ user }) {
         </div>
       )}
 
-      <div style={{ marginBottom: "1rem" }}>
+      <div style={{ marginBottom: "0.8rem" }}>
         <label
           htmlFor="description"
           style={{ display: "block", fontWeight: "bold" }}
         >
-          Project Description
+          Description
         </label>
         <textarea
           id="description"
@@ -276,12 +281,12 @@ export default function SubmissionForm({ user }) {
         </div>
       </div>
 
-      <div style={{ marginBottom: "1rem" }}>
+      <div style={{ marginBottom: "0.8rem" }}>
         <label
           htmlFor="projectName"
           style={{ display: "block", fontWeight: "bold" }}
         >
-          Project Name
+          Name
         </label>
         <input
           id="projectName"
@@ -300,7 +305,7 @@ export default function SubmissionForm({ user }) {
         />
       </div>
 
-      {projects.length > 0 && (
+     {/* {projects.length > 0 && (
         <div style={{ marginBottom: "1rem" }}>
           <label htmlFor="hackatime-projects" style={{ fontWeight: "bold" }}>
             Link Hackatime Projects (optional)
@@ -333,8 +338,9 @@ export default function SubmissionForm({ user }) {
               </option>
             ))}
           </select>
-
+*/}
           {/* Show selected project "pills" */}
+          {/*
           {selectedProjects.length > 0 && (
             <div
               style={{
@@ -384,6 +390,7 @@ export default function SubmissionForm({ user }) {
           )}
         </div>
       )}
+      */}
 
       <button
         onClick={submit}

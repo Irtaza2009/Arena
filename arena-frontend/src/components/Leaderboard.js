@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import SwordLoader from "./SwordLoader";
+import API_BASE_URL from "../api";
 
 const Leaderboard = ({ onClose }) => {
   const [leaderboardData, setLeaderboardData] = useState(null);
@@ -20,7 +21,7 @@ const Leaderboard = ({ onClose }) => {
       try {
         const adminSecret = localStorage.getItem("adminSecret");
         const response = await axios.get(
-          "https://backend.arena.hackclub.com/admin/leaderboard",
+          `${API_BASE_URL}/admin/leaderboard`,
           {
             headers: {
               "x-admin-secret": adminSecret,
@@ -200,8 +201,8 @@ const Leaderboard = ({ onClose }) => {
 
   const handleResetConfirm = async (secret) => {
     try {
-      const res = await axios.post(
-        "https://backend.arena.hackclub.com/admin/reset",
+     /* const res = await axios.post(
+        `${API_BASE_URL}/admin/reset`,
         {},
         {
           headers: {
@@ -213,10 +214,14 @@ const Leaderboard = ({ onClose }) => {
       alert("Reset successful!");
       setShowResetModal(false);
       window.location.reload();
+      */
+      
     } catch (err) {
       alert(err.response?.data?.message || "Reset failed. Check your secret.");
-    }
+      
+    } 
   };
+  
 
   return (
     <div className="leaderboard-modal">
@@ -318,7 +323,7 @@ const AdminGate = ({ onSuccess }) => {
   const verifyAdminSecret = async (secret) => {
     try {
       const response = await axios.get(
-        "https://backend.arena.hackclub.com/admin/leaderboard",
+        `${API_BASE_URL}/admin/leaderboard`,
         {
           headers: { "x-admin-secret": secret },
           validateStatus: () => true, // Don't throw on 403
@@ -364,7 +369,7 @@ export const LeaderboardManager = () => {
       if (storedSecret) {
         try {
           const isValid = await axios.get(
-            "https://backend.arena.hackclub.com/admin/leaderboard",
+            `${API_BASE_URL}/admin/leaderboard`,
             {
               headers: { "x-admin-secret": storedSecret },
               validateStatus: () => true,
@@ -396,23 +401,33 @@ export const LeaderboardManager = () => {
   return (
     <>
       <footer className="footer">
-        Made with{" "}
-        <span
-          className="heart"
-          onClick={handleHeartClick}
-          role="button"
-          tabIndex={0}
-        >
-          ❤️
-        </span>{" "}
-        by Irtaza —{" "}
-        <a
-          href="https://github.com/Irtaza2009"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
+        <b>
+            Made with{" "}
+          <span
+            className="heart"
+            onClick={handleHeartClick}
+            role="button"
+            tabIndex={0}
+          >
+            ❤️
+          </span>{" "}
+          by{" "} 
+          <a
+            href="https://hackclub.slack.com/team/U079EQY9X1D"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Irtaza
+          </a>
+          {" "} —{" "}
+          <a
+            href="https://github.com/Irtaza2009"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </b>
       </footer>
       {showAdminGate && <AdminGate onSuccess={handleAdminSuccess} />}
       {showLeaderboard && (
