@@ -1,6 +1,7 @@
 /* eslint-disable no-unused-vars */
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import API_BASE_URL from "../api";
 
 // Helper function to check if the string is a valid URL
 const isValidUrl = (url) => {
@@ -110,7 +111,7 @@ export default function SubmissionForm({ user }) {
       const sanitizedSiteUrl = sanitizeUrl(siteUrl);
 
       await axios.post(
-        "https://backend.arena.hackclub.com/api/submit",
+        `${API_BASE_URL}/api/submit`,
         {
           siteUrl: sanitizedSiteUrl,
           imageUrl,

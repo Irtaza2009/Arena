@@ -1,9 +1,9 @@
 import React from "react";
+import API_BASE_URL from "../api";
 
 export default function Login() {
   const login = () => {
-    window.location.href = "https://backend.arena.hackclub.com/auth/slack"; // for prod:
-    //window.location.href = "http://localhost:5000/auth/slack"; // for dev
+    window.location.href = `${API_BASE_URL}/auth/slack`;
   };
 
   return (

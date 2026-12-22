@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import beeImage from "../BumbleBee.png";
+import API_BASE_URL from "../api";
 
 const COLORS = [
   { name: "Red", hex: "#FFB3B3" },      // pastel red
@@ -88,7 +89,7 @@ export default function ColorWheel({ onAssign, onClose }) {
     // Save color to backend
     try {
       await axios.post(
-        "https://backend.arena.hackclub.com/api/color",
+        `${API_BASE_URL}/api/color`,
         { color: chosenColor.hex },
         { withCredentials: true }
       );

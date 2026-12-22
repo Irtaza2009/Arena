@@ -8,6 +8,7 @@ import { LeaderboardManager } from "./components/Leaderboard";
 import SwordLoader from "./components/SwordLoader";
 import Gallery from "./components/Gallery";
 import ColorWheel from "./components/ColorWheel";
+import API_BASE_URL from "./api";
 
 import "./App.css";
 
@@ -20,7 +21,7 @@ function App() {
 
   useEffect(() => {
     axios
-      .get("https://backend.arena.hackclub.com/api/me", {
+      .get(`${API_BASE_URL}/api/me`, {
         withCredentials: true,
       })
       .then((res) => {
@@ -45,7 +46,7 @@ function App() {
   const handleSignOut = () => {
     axios
       .post(
-        "https://backend.arena.hackclub.com/auth/logout",
+        `${API_BASE_URL}/auth/logout`,
         {},
         { withCredentials: true }
       )

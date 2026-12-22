@@ -14,35 +14,50 @@ A project submission and voting platform for events hosted by the Special Activi
 - **Admin Live Leaderboard:** To view real-time results of the voting process.
 - **Admin Panel:** For viewing submissions, users, and analytics.
 
-## Local Setup
+## Local development
 
 ### Prerequisites
-- Node.js 14+ and npm
 
-### Backend
+- Node.js 14 or newer and npm
+- A MongoDB database (local or hosted)
+- A Slack app configured for OAuth, with `http://localhost:5000/auth/slack/callback` registered as a redirect URL
+
+### Configure environment
+
+Copy `arena-backend/.env.example` to `arena-backend/.env` and fill in the database URI, secrets, and Slack OAuth credentials. For local development, use the example's local Slack callback URL. The frontend automatically uses the local backend at `localhost` and the production backend elsewhere, so it needs no API URL setting.
+
+### Run the app
+
+Open two terminals from the repository root:
+
 ```bash
 cd arena-backend
 npm install
 npm start
 ```
 
-Create a `.env` file in `arena-backend/` with:
-```
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret_key
-SLACK_CLIENT_ID=your_slack_client_id
-SLACK_CLIENT_SECRET=your_slack_client_secret
-SLACK_REDIRECT_URI=http://localhost:5000/auth/slack/callback
-```
-
-### Frontend
 ```bash
 cd arena-frontend
 npm install
 npm start
 ```
 
-The frontend will run on `http://localhost:3000` and connect to the backend on `http://localhost:5000`.
+The backend listens on `http://localhost:5000`; the frontend is available at `http://localhost:3000`. To use Slack login locally, the Slack app's redirect URL must exactly match the backend `SLACK_REDIRECT_URI`.
+
+### Build
+
+Create a production frontend build with:
+
+```bash
+cd arena-frontend
+npm run build
+```
+
+The frontend build is written to `arena-frontend/build`. The backend is a Node.js/Express service and is started with `npm start`.
+
+## Deployment
+
+The backend includes a Vercel configuration in `arena-backend/vercel.json`. Deploy `arena-backend/` as the backend project and configure the same seven variables shown in `arena-backend/.env.example`. Set `NODE_ENV=production`. The Slack redirect URI must be the deployed backend's `/auth/slack/callback` URL and must also be registered in the Slack app.
 
 ## Credits
 

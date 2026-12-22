@@ -72,7 +72,11 @@ router.get("/slack/callback", async (req, res) => {
       maxAge: 1000 * 60 * 60 * 24 * 7,
     });
 
-    res.redirect("https://arena.hackclub.com/"); // redirect to frontend
+    res.redirect(
+      process.env.NODE_ENV === "production"
+        ? "https://arena.hackclub.com/"
+        : "http://localhost:3000"
+    );
   } catch (err) {
     console.error(err.message);
     res.status(500).send("Slack authentication failed");
